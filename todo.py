@@ -116,6 +116,27 @@ def cmd_clear(args):
     print(f"cleared {len(done)} completed task(s)")
 
 
+def cmd_stats(args):
+    todos = load()
+    total = len(todos)
+    done = sum(1 for t in todos if t.completed)
+    pending = total - done
+    by_priority = {}
+    for t in todos:
+        key = t.priority
+        by_priority[key] = by_priority.get(key, 0) + 1
+    print(f"total:     {total}")
+    print(f"pending:   {pending}")
+    print(f"completed: {done}")
+    if args.by_priority and total:
+        print("by priority:")
+        for p in ("high", "medium", "low"):
+            if p in by_priority:
+                print(f"  {p:<6} {by_priority[p]}")
+        if len(by_priority) < 3:
+            print(f"  {'low':<6} {by_priority.get('low', 0)}")
+
+
 def main():
     parser = argparse.ArgumentParser(prog="todo", description="A simple command-line to-do manager.")
     sub = parser.add_subparsers(dest="command")
@@ -141,6 +162,10 @@ def main():
 
     p_clear = sub.add_parser("clear", help="remove all completed tasks")
     p_clear.set_defaults(func=cmd_clear)
+
+    p_stats = sub.add_parser("stats", help="show task statistics")
+    p_stats.add_argument("-p", "--by-priority", action="store_true", help="break down by priority")
+    p_stats.set_defaults(func=cmd_stats)
 
     args = parser.parse_args()
     if not args.command:

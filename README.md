@@ -8,6 +8,7 @@ A simple, dependency-free command-line to-do manager written in Python.
 - Priorities (`high` / `medium` / `low`)
 - Optional due dates (in days)
 - Tags for organizing tasks
+- Statistics overview, optionally broken down by priority
 - Tasks persist to `~/.todo.json`
 
 ## Requirements
@@ -49,6 +50,12 @@ todo delete 2
 
 # clear all completed tasks
 todo clear
+
+# show statistics
+todo stats
+
+# show statistics by priority
+todo stats --by-priority
 ```
 
 Example output:
